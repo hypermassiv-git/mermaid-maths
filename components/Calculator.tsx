@@ -6,7 +6,6 @@ import { BonusTable } from "@/components/BonusTable";
 import { Hero, TopBar } from "@/components/Hero";
 import { KeyFacts } from "@/components/KeyFacts";
 import { QuickEstimate } from "@/components/QuickEstimate";
-import { RecentWallets } from "@/components/RecentWallets";
 import { LearnModal } from "@/components/LearnModal";
 import { LoanDetailModal } from "@/components/LoanDetailModal";
 import { Notice } from "@/components/Notice";
@@ -14,11 +13,9 @@ import { type LoanView, ResultsView } from "@/components/ResultsView";
 import { analyze, summarize } from "@/lib/analysis";
 import type { Market, MarketsResponse, PositionsResponse } from "@/lib/data/types";
 import { type Draft, draftToUserMarket, exampleDraft, fromWallet } from "@/lib/draft";
-import { healthFactor } from "@/lib/engine/liquidation";
 import { clockTime, shortAddress } from "@/lib/format";
 import { userMarketToPosition } from "@/lib/position";
 import { type QuickInput, quickDraftCopy } from "@/lib/quick";
-import { type RecentWallet, readRecent, removeRecent, saveRecent } from "@/lib/recent";
 
 /*
  * Routes live in the URL hash so they can be shared and the back button closes windows:
@@ -80,10 +77,14 @@ export function Calculator() {
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [mine, setMine] = useState<Draft[]>([]);
   const [freshKey, setFreshKey] = useState<string | null>(null);
-  const [recent, setRecent] = useState<RecentWallet[]>([]);
-
-  // Read on the client only: storage doesn't exist during the server render.
-  useEffect(() => setRecent(readRecent()), []);
+  // Wallets are no longer remembered. Clear any list an earlier version saved on this device.
+  useEffect(() => {
+    try {
+      window.localStorage.removeItem("liquidation-calc:recent");
+    } catch {
+      // Storage can be blocked; there's nothing to clear then.
+    }
+  }, []);
   const resultsRef = useRef<HTMLDivElement>(null);
   const request = useRef(0);
 
@@ -189,13 +190,6 @@ export function Calculator() {
             refreshFailed: false,
           };
         });
-        // Remember it on this device, with the lowest health factor across its loans.
-        const hfs = drafts.flatMap((d) => {
-          const m = ms.find((x) => x.id === d.marketId);
-          const hf = m ? healthFactor(userMarketToPosition(draftToUserMarket(d), m)) : Infinity;
-          return Number.isFinite(hf) ? [hf] : [];
-        });
-        setRecent(saveRecent({ address, hf: hfs.length ? Math.min(...hfs) : null, at: Date.now() }));
         if (!again) scrollToResults();
       } catch (e) {
         if (id !== request.current) return;
@@ -288,7 +282,6 @@ export function Calculator() {
             <Hero />
             <div className="mx-auto mt-10 max-w-2xl">
               <AddressForm initial="" busy={wallet?.status === "loading"} onSubmit={(addr) => go(`#${addr}`)} />
-              <RecentWallets wallets={recent} onPick={(addr) => go(`#${addr}`)} onRemove={(addr) => setRecent(removeRecent(addr))} />
               {marketsError && <MarketsError onRetry={loadMarkets} />}
             </div>
           </section>
