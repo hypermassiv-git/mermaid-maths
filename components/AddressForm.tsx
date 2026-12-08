@@ -191,16 +191,19 @@ export function AddressForm({
           </button>
         </div>
 
-        {/* On a phone the main button sits under the box, full width and easy to reach. */}
-        <button type="submit" className="btn-primary mt-3 h-14 w-full sm:hidden" disabled={busy}>
-          {busy ? "Checking…" : "Check position"}
-        </button>
+        {/* On a phone the main button sits under the box, the same size as in Hook's Nook and Wisdom of the Wind. */}
+        <div className="mt-3 flex justify-center sm:hidden">
+          <button type="submit" className="btn-primary" disabled={busy}>
+            {busy ? "Checking…" : "Check position"}
+          </button>
+        </div>
 
+        {/* The status line only takes space when it has something to say. */}
         <p
           id="address-status"
           role={error ? "alert" : undefined}
           aria-live="polite"
-          className="mt-4 flex min-h-5 items-center justify-center gap-2 px-2 text-center text-sm"
+          className="flex items-center justify-center gap-2 px-2 text-center text-sm empty:hidden [&:not(:empty)]:mt-4"
         >
           <Status error={error} state={state} typed={typed} />
         </p>

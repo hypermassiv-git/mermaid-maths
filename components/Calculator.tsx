@@ -286,7 +286,9 @@ export function Calculator() {
             </div>
           </section>
 
-          <div className="rise mx-auto mt-14 max-w-3xl space-y-8" style={{ "--d": "360ms" } as React.CSSProperties}>
+          {/* 64px from the address box on phones and 96px on wider screens, and the same down to the
+              disclaimer (its 48px margin plus this padding), as in Hook's Nook. */}
+          <div className="rise mx-auto mt-16 max-w-3xl space-y-8 pb-4 sm:mt-24 sm:pb-12" style={{ "--d": "360ms" } as React.CSSProperties}>
             {markets ? (
               <QuickEstimate market={markets.find((m) => m.id === "main") ?? markets[0]} onOpen={openQuick} />
             ) : (
