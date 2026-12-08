@@ -62,7 +62,7 @@ async function googleFont(family: string, weight: number, text: string): Promise
 /** Decorations in the motif, kept to the edges like the apps' own backgrounds. */
 function motifMarks(motif: Motif) {
   if (motif === "wind") {
-    const motes = [[90, 120, 6], [200, 470, 4], [1080, 140, 5], [1010, 500, 6], [150, 300, 3], [1140, 250, 4], [960, 80, 3], [260, 90, 3]];
+    const motes = [[90, 120, 6], [200, 470, 4], [1080, 140, 5], [1010, 500, 6], [140, 410, 3], [1120, 430, 4], [960, 80, 3], [260, 90, 3]];
     return motes.map(([x, y, r], i) => (
       <div key={i} style={{ position: "absolute", left: x, top: y, width: r * 2, height: r * 2, borderRadius: 999, background: LAVENDER, boxShadow: `0 0 ${r * 4}px ${r}px rgba(229,205,254,0.35)` }} />
     ));
@@ -94,7 +94,7 @@ function motifMarks(motif: Motif) {
 
 export const shareImageSize = { width: 1200, height: 630 };
 
-/** The link preview: shared backdrop, the mark, the Cinzel title, one line on what it does. */
+/** The link preview: shared backdrop with the motif, the Cinzel title, one line on what it does. */
 export async function shareImage({ motif, name, tagline, domain }: { motif: Motif; name: string; tagline: string; domain: string }) {
   let fonts: { name: string; data: ArrayBuffer; weight: 400 | 600; style: "normal" }[] = [];
   try {
@@ -122,15 +122,12 @@ export async function shareImage({ motif, name, tagline, domain }: { motif: Moti
           fontFamily: "Quicksand",
         }}
       >
-        <div style={{ position: "absolute", left: 300, top: 90, width: 600, height: 300, borderRadius: 999, background: "rgba(154,92,255,0.25)", filter: "blur(80px)" }} />
+        <div style={{ position: "absolute", left: 300, top: 140, width: 600, height: 300, borderRadius: 999, background: "rgba(154,92,255,0.25)", filter: "blur(80px)" }} />
         {motifMarks(motif)}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={svgUrl(iconSvg(motif))} width={112} height={112} alt="" style={{ borderRadius: 26 }} />
         <div
           style={{
-            marginTop: 36,
             fontFamily: "Cinzel",
-            fontSize: name.length > 14 ? 80 : 92,
+            fontSize: name.length > 14 ? 88 : 104,
             letterSpacing: "0.06em",
             backgroundImage: `linear-gradient(180deg, #ffffff 35%, ${LAVENDER})`,
             backgroundClip: "text",

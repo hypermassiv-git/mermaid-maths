@@ -5,7 +5,7 @@ import "./globals.css";
 const quicksand = Quicksand({ subsets: ["latin"], variable: "--font-quicksand" });
 const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-cinzel" });
 
-const TITLE = "Mermaid Maths: What you'd really lose in a Neverland liquidation";
+const TITLE = "Mermaid Maths: Know your liquidation risk on Neverland";
 const DESCRIPTION = "Getting liquidated on Neverland isn't a wipeout. Paste a wallet or enter a position to see exactly what a liquidation would cost you. Read-only, no wallet connection.";
 
 // Tints the browser bar on phones to match the night-purple backdrop.
