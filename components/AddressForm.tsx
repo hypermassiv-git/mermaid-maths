@@ -98,7 +98,7 @@ export function AddressForm({
               }}
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "address-error" : undefined}
-              className="h-11 w-full rounded-full bg-black/20 pl-5 pr-20 font-mono text-base font-normal text-ink ring-1 ring-white/10 placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-strong"
+              className="h-11 w-full rounded-full bg-black/20 pl-5 pr-20 font-mono text-base font-normal text-ink ring-1 ring-white/10 placeholder:text-ink-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-strong sm:text-sm sm:font-light"
             />
             <button
               type="button"
