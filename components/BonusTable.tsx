@@ -33,8 +33,10 @@ export function BonusTable({ markets }: { markets: Market[] }) {
                   <col />
                   <col className="w-[5.5rem] sm:w-[9rem]" />
                   <col className="w-[6.5rem] sm:w-[9rem]" />
-                  {/* E-Mode gets its own column on wider screens; on phones it folds under the penalty. */}
-                  <col className="w-0 sm:w-[9rem]" />
+                  {/* E-Mode gets its own column on wider screens; on phones it folds under the penalty.
+                      1px, not 0: Safari treats a zero-width column as auto, which splits the spare width
+                      with Asset and leaves an empty strip on the right while names wrap mid-word. */}
+                  <col className="w-px sm:w-[9rem]" />
                 </colgroup>
                 <thead>
                   <tr className="text-left text-xs text-ink-muted">
