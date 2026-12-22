@@ -12,7 +12,7 @@ const DESCRIPTION = "Getting liquidated on Neverland isn't a wipeout. Paste a wa
 export const viewport: Viewport = { themeColor: "#12002c" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mermaid-maths.vercel.app"),
+  metadataBase: new URL("https://mermaidmaths.neverland.money"),
   title: TITLE,
   description: DESCRIPTION,
   // Used for link previews in X, Telegram, Discord, iMessage and Slack.

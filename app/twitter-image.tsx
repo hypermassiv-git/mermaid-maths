@@ -5,5 +5,5 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
-  return shareImage({ motif: "bubbles", name: "Mermaid Maths", tagline: "Know your liquidation risk on Neverland", domain: "mermaid-maths.vercel.app" });
+  return shareImage({ motif: "bubbles", name: "Mermaid Maths", tagline: "Know your liquidation risk on Neverland", domain: "mermaidmaths.neverland.money" });
 }
